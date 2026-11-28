@@ -1,0 +1,657 @@
+{
+ "papers_loaded": [
+  "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+  "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+  "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+  "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)"
+ ],
+ "n_chunks": 237,
+ "n_qa": 144,
+ "retrieval": {
+  "bm25": {
+   "recall@1": 0.3888888888888889,
+   "recall@3": 0.5902777777777778,
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.7916666666666666,
+   "mrr": 0.5208093942008097
+  },
+  "dense_bge_small": {
+   "recall@1": 0.3055555555555556,
+   "recall@3": 0.4791666666666667,
+   "recall@5": 0.5416666666666666,
+   "recall@10": 0.6805555555555556,
+   "mrr": 0.42483641234078573
+  },
+  "hybrid_rrf": {
+   "recall@1": 0.3611111111111111,
+   "recall@3": 0.5625,
+   "recall@5": 0.6944444444444444,
+   "recall@10": 0.7777777777777778,
+   "mrr": 0.5016148264216103
+  },
+  "dense_int8_browser_model": {
+   "recall@1": 0.2847222222222222,
+   "recall@3": 0.4722222222222222,
+   "recall@5": 0.5486111111111112,
+   "recall@10": 0.6875,
+   "mrr": 0.41736591988702504
+  }
+ },
+ "generation": {
+  "closed_book": {
+   "token_f1": 0.07444895639340084,
+   "answer_contained": 0.041666666666666664
+  },
+  "rag_hybrid_top4": {
+   "token_f1": 0.41997050639840733,
+   "answer_contained": 0.5347222222222222,
+   "cites_gold_passage": 0.3055555555555556
+  },
+  "generator": "Qwen/Qwen2.5-3B-Instruct",
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "n_questions": 144
+ },
+ "examples": [
+  {
+   "q": "What is the primary purpose of the annotated dataset?",
+   "ref": "serves as a valuable resource for further studies in opioid abuse patterns, language use, and intervention strategies",
+   "closed_book": "To provide labeled examples for training machine learning models.",
+   "rag": "To develop effective and reliable supervised learning systems for public health research and clinical decision support [1].",
+   "sources": [
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 6
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 21
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 6
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "q": "What are some of the most popular platforms used for black-market opioid sales?",
+   "ref": "X (former Twitter), Instagram, Reddit and Telegram",
+   "closed_book": "Dark web marketplaces",
+   "rag": "X (former Twitter), Instagram, Reddit, Telegram [1]",
+   "sources": [
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 2
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 4
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 2
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "q": "What did Laud et al. categorize OUD-related questions into?",
+   "ref": "ten major themes",
+   "closed_book": "Laud et al. categorized OUD-related questions into four domains: clinical management, treatment adherence, social and occupational functioning, and quality of life.",
+   "rag": "ten major themes [2]",
+   "sources": [
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 4
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 4
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 4
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "q": "What is the size of the Urdu tweet corpus used in the study?",
+   "ref": "3,197",
+   "closed_book": "The size of the Urdu tweet corpus used in the study was 1 million tweets.",
+   "rag": "547,200 [2]",
+   "sources": [
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 5
+    },
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 5
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "q": "What does the approach described in the passage confirm?",
+   "ref": "reliability and effectiveness",
+   "closed_book": "The passage's approach confirms certain assumptions or findings.",
+   "rag": "not found",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 3
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "q": "What are the five distinct categories used in the classification of posts?",
+   "ref": "Opioid Dealers, Active Users, Recovered Users, Prescription Users, Non-Users",
+   "closed_book": "General, News, Event, Ad, Question/Answer",
+   "rag": "Five distinct categories: Opioid Dealers, Active Users, Recovered Users, Prescription Users, Non-Users. [1]",
+   "sources": [
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 14
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 12
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 13
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "q": "What was done after extracting Reddit data?",
+   "ref": "Performed a series of preprocessing steps",
+   "closed_book": "Data was analyzed, processed, and potentially used for various purposes like sentiment analysis, trend identification, etc.",
+   "rag": "not found",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 4
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 4
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 5
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "q": "What types of terms were included in the annotated dataset besides explicit drug names?",
+   "ref": "slang tokens",
+   "closed_book": "Pharmacological concepts, dosages, indications, and side effects.",
+   "rag": "Special attention was given to slang terms, ambiguous words, and fragmented or informal sentences. [3]",
+   "sources": [
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 6
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 6
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 5
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "q": "What is the recall achieved by all machine learning models?",
+   "ref": "0.88",
+   "closed_book": "Recall varies depending on the model and dataset.",
+   "rag": "not found",
+   "sources": [
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 8
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 15
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 10
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "q": "What is the immediate effect of Latrunculin A in the nucleus accumbens core on heroin-seeking behavior?",
+   "ref": "Reduced",
+   "closed_book": "Latrunculin A disrupts actin filaments, reducing heroin-seeking behavior.",
+   "rag": "Latrunculin A reduces heroin-seeking behavior immediately after memory retrieval. [2]",
+   "sources": [
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 4
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 4
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 4
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "q": "What percentage of the dataset does the Active User class represent?",
+   "ref": "32.57",
+   "closed_book": "15%",
+   "rag": "32.57% [1]",
+   "sources": [
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 10
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 19
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 19
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "q": "What is the F1-Score for the Drug Name classification when using the Convolutional Neural Network (CNN)?",
+   "ref": "0.94",
+   "closed_book": "The F1-Score for Drug Name classification using CNN depends on the specific dataset and model parameters used.",
+   "rag": "0.94 [1]",
+   "sources": [
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 11
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 11
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 12
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "q": "What is the F1-score improvement of Qwen 2.5 72B in the Urdu dataset?",
+   "ref": "5.19",
+   "closed_book": "Not provided in the given information.",
+   "rag": "5.19% [2]",
+   "sources": [
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 9
+    },
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 12
+    },
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 12
+    },
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "q": "What is the name of the figure that shows the application of models, training, and testing procedure?",
+   "ref": "Fig. 5",
+   "closed_book": "Machine Learning Pipeline",
+   "rag": "Fig 4. Application of Models, Training and testing phase Word. [4]",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 10
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "q": "What was the ratio used for splitting the dataset?",
+   "ref": "80-20",
+   "closed_book": "Not specified in the question.",
+   "rag": "80-20 [1]",
+   "sources": [
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 8
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 7
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "q": "What types of symptoms can be reported by individuals experiencing adverse effects from high-risk drugs?",
+   "ref": "extreme agitation, chest pain, blue lips, slow or shallow breathing",
+   "closed_book": "Nausea, vomiting, dizziness, rash, fatigue, heart palpitations, etc.",
+   "rag": "Extreme agitation, chest pain, blue lips, slow or shallow breathing. [2]",
+   "sources": [
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 3
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 3
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 2
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "q": "What is the overall accuracy of BiLSTM?",
+   "ref": "0.89",
+   "closed_book": "The overall accuracy of BiLSTM can vary significantly depending on the specific task and dataset.",
+   "rag": "3 [1]",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 9
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "q": "What is the average number of tokens per sentence in the ONER-2025 dataset?",
+   "ref": "39.64",
+   "closed_book": "Not provided in the dataset description",
+   "rag": "39.64 [2]",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 7
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 7
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "q": "What is the average number of words per tweet for English?",
+   "ref": "30.0",
+   "closed_book": "The average number of words per tweet for English can vary widely but typically ranges from 10 to 20 words.",
+   "rag": "30.0 [1]",
+   "sources": [
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 5
+    },
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 5
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "q": "What was the estimated societal cost of prescription opioid overdoses, abuse, and dependence in the United States in 2013?",
+   "ref": "$78.5 billion",
+   "closed_book": "$78.5 billion",
+   "rag": "78.5 billion [2]",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 1
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 2
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 1
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "q": "What is the primary health issue addressed by the study?",
+   "ref": "Drug overdose",
+   "closed_book": "Not specified in the question.",
+   "rag": "Drug overdose [2]",
+   "sources": [
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 2
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 1
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 12
+    },
+    {
+     "title": "Leveraging LLMs for Multi-Class and Multi-Label Detection of Drug Use and Overdose Symptoms (arXiv 2504.12355)",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "q": "What was the F1-score achieved by the BiLSTM model using FastText embeddings?",
+   "ref": "0.87",
+   "closed_book": "The F1-score achieved was 0.82.",
+   "rag": "0.87 [2]",
+   "sources": [
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 9
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 16
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 9
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "q": "What is the source of funding for this research?",
+   "ref": "Funding This research received no external funding.",
+   "closed_book": "Not specified in the given context.",
+   "rag": "not found",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 4
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 4
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "q": "What is the size of the test set used in the performance evaluation?",
+   "ref": "2,039",
+   "closed_book": "The size of the test set varies depending on the specific evaluation and dataset used.",
+   "rag": "not found",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 8
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 9
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 10
+    },
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "q": "What is the first step in the preprocessing pipeline?",
+   "ref": "Text Cleaning",
+   "closed_book": "Data cleaning",
+   "rag": "Text Cleaning [2]",
+   "sources": [
+    {
+     "title": "Opioid Named Entity Recognition (ONER-2025) from Reddit (arXiv 2504.00027)",
+     "page": 5
+    },
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 6
+    },
+    {
+     "title": "SABIA: An AI-Powered Tool for Detecting Opioid-Related Behaviors on Social Media (arXiv 2508.10046)",
+     "page": 12
+    },
+    {
+     "title": "Multilingual Hate Speech Detection in Social Media Using Translation-Based Approaches with LLMs (arXiv 2506.08147)",
+     "page": 6
+    }
+   ]
+  }
+ ],
+ "emb_int8_mb": 33.834746
+}

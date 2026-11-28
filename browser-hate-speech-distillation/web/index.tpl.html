@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Usman: Live ML Demos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, engineering report; calm, numbers first.
+   IDEA: a lab instrument panel: each project is a working readout you can operate.
+   PICTURE: the live tool itself at the top of each section, its result drawn large.
+   COLOUR and TYPE: aluminium ground, black ink, one orange pointer; Geist.
+   LAYOUT: header band, two instrument sections (tool left, numbers right), method notes below. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5c6066,#9aa0a6);--line:light-dark(#d3d5d9,#2c2f33);--acc:#ff4f00;--ok:light-dark(#1f7a4d,#5cc795)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;font-weight:600}
+h3{font-size:17px;margin:18px 0 6px;font-weight:600}
+p{margin:0 0 10px;max-width:70ch}.mute{color:var(--mute)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav a{padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel);min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=true]{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
+textarea,input[type=text]{width:100%;font:16px/1.5 Geist,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:wait}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{min-height:36px;font-size:13px;padding:0 12px;text-align:left}
+.meter{margin:14px 0 0}
+.mrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:8px 0}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.fill{height:100%;background:var(--mute);width:0;transition:width .35s}
+.mrow.top .fill{background:var(--acc)}.mrow .v{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{font-size:clamp(28px,3.6vw,40px);font-weight:600;line-height:1.1;margin-top:14px}
+.status{font:13px "Geist Mono",monospace;color:var(--mute);margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{font-weight:600}
+.hit{border-top:1px solid var(--line);padding:12px 0}.hit:first-child{border-top:0}
+.hit .src{font-size:13px;color:var(--mute)}.hit .src b{color:var(--acc);font-weight:600}
+.hit p{margin:6px 0 0;font-size:15px}
+mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:32px}
+.ex{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+footer{font-size:14px;color:var(--mute)}
+section[hidden]{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.mrow{grid-template-columns:6.5em minmax(0,1fr) 3.5em}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band"><div class="wrap">
+<h1>Two working models, running in your browser</h1>
+<p class="mute">Muhammad Usman · NLP/LLM engineer · PhD candidate, CIC-IPN. Both tools below run entirely on your device with ONNX Runtime Web: no server, no API calls, nothing you type leaves the page.</p>
+<nav><a href="#moderation" id="nav-moderation">Hate-speech detector (distilled from a 7B LLM)</a><a href="#ask-papers" id="nav-ask-papers">Ask my papers (retrieval)</a></nav>
+</div></header>
+
+<section id="moderation" class="band" style="padding-top:8px"><div class="wrap">
+<h2>A __P1_PARAMS__M model that learned from a 7B LLM</h2>
+<p>I fine-tuned Qwen2.5-7B with QLoRA as a teacher, then distilled its soft labels into a small encoder, quantized it to int8 and shipped it to the browser. Type a post and it is classified on your CPU.</p>
+<div class="grid">
+ <div class="card">
+  <label for="post" class="mute" style="font-size:14px">Post to classify</label>
+  <textarea id="post" maxlength="600" placeholder="Paste a social-media post…"></textarea>
+  <div class="row"><button id="classify" disabled>Loading model…</button><button class="ghost" id="clear">Clear</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+  <div class="meter" id="meter"></div>
+  <div class="status" id="p1status">Model: __P1_MB__ MB int8 · downloading once, then cached by your browser</div>
+ </div>
+ <div class="card">
+  <div class="kpis">
+   <div class="kpi"><b>__P1_F1__</b><span>macro-F1, HateXplain test (int8 browser model)</span></div>
+   <div class="kpi"><b>__P1_TF1__</b><span>macro-F1 of the 7B QLoRA teacher</span></div>
+   <div class="kpi"><b>__P1_MS__ ms</b><span>per post, 1 CPU thread (measured on Kaggle)</span></div>
+   <div class="kpi"><b>__P1_RATIO__x</b><span>fewer parameters than the 7B teacher</span></div>
+  </div>
+  <h3>Students on the same test set</h3>
+  <table class="stack"><thead><tr><th>Model</th><th class="n">Params</th><th class="n">Macro-F1</th></tr></thead><tbody id="p1table"></tbody></table>
+  <p class="mute" style="font-size:13px;margin-top:8px">Mean of 2 seeds. “Distilled” trains on the teacher's out-of-fold soft labels; “gold” uses human labels only.</p>
+ </div>
+</div>
+<details><summary>How it was built</summary>
+<p>Data: HateXplain (hate / offensive / normal). Teacher: Qwen2.5-7B with a classification head, 4-bit QLoRA, trained on out-of-fold folds so every training post has an unbiased teacher prediction (the HLED recipe, under review at Information Processing & Management). Student: MiniLM trained with temperature-scaled KL divergence to the teacher plus cross-entropy to gold labels. Export: ONNX, dynamic int8 quantization, run with ONNX Runtime Web (WebAssembly, single thread). The tokenizer is a WordPiece implementation written for this page.</p>
+<p class="mute">Model outputs on abusive language can be wrong and are shown for demonstration only.</p>
+</details>
+</div></section>
+
+<section id="ask-papers" class="band" style="padding-top:8px"><div class="wrap">
+<h2>Ask questions of my published papers</h2>
+<p>__P2_NDOC__ open-access papers, split into __P2_NCH__ passages. Your question is ranked two ways in the browser, by keywords (BM25) and by meaning (a __P2_EMB_MB__ MB int8 embedding model), and the two rankings are fused; matches show the paper and page.</p>
+<div class="grid">
+ <div class="card">
+  <label for="q" class="mute" style="font-size:14px">Question</label>
+  <input type="text" id="q" maxlength="300" placeholder="e.g. How many tweets are in the trilingual dataset?">
+  <div class="row"><button id="ask" disabled>Loading index…</button></div>
+  <div class="chips" id="qchips"></div>
+  <div id="hits" aria-live="polite" style="margin-top:10px"></div>
+  <div class="status" id="p2status"></div>
+ </div>
+ <div class="card">
+  <div class="kpis">
+   <div class="kpi"><b>__P2_R5__</b><span>recall@5, hybrid retrieval (__P2_NQ__ test questions)</span></div>
+   <div class="kpi"><b>__P2_LIFT__</b><span>answer accuracy: RAG vs closed-book (Qwen2.5-3B)</span></div>
+  </div>
+  <h3>Retrieval: does the right passage come back?</h3>
+  <table class="stack"><thead><tr><th>Retriever</th><th class="n">R@1</th><th class="n">R@5</th><th class="n">MRR</th></tr></thead><tbody id="rtable"></tbody></table>
+  <h3>Generation: does retrieval fix the answer?</h3>
+  <table class="stack"><thead><tr><th>Setting</th><th class="n">Answer found</th><th class="n">Token F1</th></tr></thead><tbody id="gtable"></tbody></table>
+ </div>
+</div>
+<details><summary>Example answers from the evaluation (generated on Kaggle, not live)</summary><div id="examples"></div></details>
+<details><summary>How it was built</summary>
+<p>Papers are fetched as PDFs, cleaned (references removed) and split into 170-word passages with overlap. A question set was generated from sampled passages by Qwen2.5-3B-Instruct and filtered so each answer appears verbatim in its source passage. Retrievers: BM25, dense BGE-small embeddings, and their reciprocal-rank fusion. Generation: Qwen2.5-3B-Instruct answers either from memory or from the top 4 fused passages with citations; scored by whether the reference answer appears in the reply and by token F1. In this page, the same hybrid retrieval runs live (its dense half uses the int8 model, which matched the full-precision model's recall in testing); answer generation needs a GPU and is shown from the evaluation run.</p>
+</details>
+</div></section>
+
+<footer class="band"><div class="wrap">Code and results: Kaggle run __RUNDATE__. Contact: usmancic21@gmail.com · <a href="https://www.linkedin.com/in/muhammad-usman-cic" style="color:inherit">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=eBbFE-gAAAAJ" style="color:inherit">Google Scholar</a></div></footer>
+
+<script src="ort.wasm.min.js"></script>
+<script src="app.js"></script>
+<script>{
+const P1=__P1_JSON__, P2=__P2_JSON__;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* routing */
+function route(){const h=(location.hash||'#moderation').slice(1);for(const id of ['moderation','ask-papers']){$('#'+id).hidden=id!==h;$('#nav-'+id).setAttribute('aria-current',id===h)}if(h==='ask-papers')initP2();else initP1()}
+addEventListener('hashchange',route);
+/* tables */
+$('#p1table').innerHTML=P1.rows.map(r=>`<tr class="${r.hl?'hl':''}"><td>${esc(r.name)}</td><td class="n">${esc(r.params)}</td><td class="n">${esc(r.f1)}</td></tr>`).join('');
+$('#rtable').innerHTML=P2.ret.map(r=>`<tr class="${r.hl?'hl':''}"><td>${esc(r.name)}</td><td class="n">${esc(r.r1)}</td><td class="n">${esc(r.r5)}</td><td class="n">${esc(r.mrr)}</td></tr>`).join('');
+$('#gtable').innerHTML=P2.gen.map(r=>`<tr class="${r.hl?'hl':''}"><td>${esc(r.name)}</td><td class="n">${esc(r.found)}</td><td class="n">${esc(r.f1)}</td></tr>`).join('');
+$('#examples').innerHTML=P2.examples.map(e=>`<div class="ex"><b>${esc(e.q)}</b><br><span class="mute">Reference:</span> ${esc(e.ref)}<br><span class="mute">Closed-book:</span> ${esc(e.closed_book)}<br><span class="mute">With retrieval:</span> ${esc(e.rag)}<br><span class="mute" style="font-size:13px">Sources: ${e.sources.map(s=>esc(s.title.split(' (')[0])+' p.'+esc(s.page)).join('; ')}</span></div>`).join('');
+/* project 1 */
+let s1=null,tok1=null,p1busy=false;
+$('#chips').innerHTML=P1.examples.map((t,i)=>`<button class="ghost" data-i="${i}">${esc(t.length>60?t.slice(0,58)+'…':t)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#post').value=P1.examples[+b.dataset.i];classify()});
+$('#clear').addEventListener('click',()=>{$('#post').value='';$('#verdict').textContent='';$('#meter').innerHTML=''});
+async function initP1(){if(s1||p1busy)return;p1busy=true;try{
+ tok1=new Runtime.WordPiece(await (await fetch('p1_vocab.txt')).text());
+ s1=await Runtime.session('p1_model',P1.parts);$('#classify').disabled=false;$('#classify').textContent='Classify';$('#p1status').textContent=`Model ready: ${P1.mb} MB int8, running on your CPU`;
+}catch(e){$('#p1status').textContent='The live model could not start in this browser ('+e.message+'). The measured results on the right still apply.';$('#classify').textContent='Unavailable'}}
+async function classify(){if(!s1)return;const t=$('#post').value.trim();if(!t)return;
+ const ids=tok1.encode(t,128);const t0=performance.now();const out=await s1.run(Runtime.feeds(ids));const ms=performance.now()-t0;
+ const lo=Array.from(out.logits.data);const m=Math.max(...lo);const ex=lo.map(v=>Math.exp(v-m));const z=ex.reduce((a,b)=>a+b,0);const p=ex.map(v=>v/z);
+ const top=p.indexOf(Math.max(...p));$('#verdict').textContent=P1.labels[top];
+ $('#meter').innerHTML=p.map((v,i)=>`<div class="mrow ${i===top?'top':''}"><span>${esc(P1.labels[i])}</span><div class="track"><div class="fill" style="width:${(v*100).toFixed(1)}%"></div></div><span class="v">${(v*100).toFixed(0)}%</span></div>`).join('');
+ $('#p1status').textContent=`${ids.length} tokens · ${ms.toFixed(0)} ms in your browser`}
+$('#classify').addEventListener('click',classify);
+/* project 2 */
+let s2=null,tok2=null,IDX=null,p2busy=false;
+const QP='Represent this sentence for searching relevant passages: ';
+$('#qchips').innerHTML=P2.sampleQ.map((q,i)=>`<button class="ghost" data-i="${i}">${esc(q)}</button>`).join('');
+$('#qchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#q').value=P2.sampleQ[+b.dataset.i];ask()});
+async function initP2(){if(s2||p2busy)return;p2busy=true;try{
+ $('#p2status').textContent='Loading passages and embedding model…';
+ IDX=await (await fetch('p2_index.json')).json();buildBM25();
+ tok2=new Runtime.WordPiece(await (await fetch('p2_vocab.txt')).text());
+ s2=await Runtime.session('p2_model',P2.parts);$('#ask').disabled=false;$('#ask').textContent='Search';$('#p2status').textContent=`Ready: ${IDX.chunks.length} passages, ${P2.embmb} MB int8 embedder on your CPU`;
+}catch(e){$('#p2status').textContent='The live search could not start in this browser ('+e.message+'). The evaluation on the right still applies.';$('#ask').textContent='Unavailable'}}
+let BM=null;
+const btok=x=>x.toLowerCase().match(/[a-z0-9]+/g)||[];
+function buildBM25(){const docs=IDX.chunks.map(c=>btok(c.t));const N=docs.length,avg=docs.reduce((a,d)=>a+d.length,0)/N;const df=new Map();
+ for(const d of docs)for(const w of new Set(d))df.set(w,(df.get(w)||0)+1);
+ const idf=new Map();let sum=0;for(const [w,n] of df){const v=Math.log((N-n+0.5)/(n+0.5));idf.set(w,v);sum+=v}const eps=0.25*sum/df.size;for(const [w,v] of idf)if(v<0)idf.set(w,eps);
+ const tf=docs.map(d=>{const m=new Map();for(const w of d)m.set(w,(m.get(w)||0)+1);return m});BM={idf,tf,len:docs.map(d=>d.length),avg}}
+function bm25(q){const k1=1.5,b=0.75,ws=btok(q);return BM.tf.map((m,i)=>{let s=0;for(const w of ws){const f=m.get(w);if(!f)continue;s+=(BM.idf.get(w)||0)*f*(k1+1)/(f+k1*(1-b+b*BM.len[i]/BM.avg))}return s})}
+async function ask(){if(!s2)return;const q=$('#q').value.trim();if(!q)return;
+ const t0=performance.now();const ids=tok2.encode(QP+q,128);const out=await s2.run(Runtime.feeds(ids));const v=Array.from(out.emb.data);
+ const dense=IDX.emb.map(e=>{let s=0;for(let k=0;k<e.length;k++)s+=e[k]*v[k];return s});const sparse=bm25(q);
+ const rank=a=>a.map((s,i)=>[s,i]).sort((x,y)=>y[0]-x[0]).slice(0,100).map(x=>x[1]);
+ const rrf=new Map();for(const r of [rank(sparse),rank(dense)])r.forEach((i,k)=>rrf.set(i,(rrf.get(i)||0)+1/(60+k+1)));
+ const top=[...rrf].sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const terms=new Set(q.toLowerCase().match(/[a-z0-9]{4,}/g)||[]);
+ const hi=t=>esc(t).replace(/[A-Za-z0-9]{4,}/g,w=>terms.has(w.toLowerCase())?`<mark>${w}</mark>`:w);
+ $('#hits').innerHTML=top.map(([i],n)=>{const c=IDX.chunks[i],d=IDX.docs[c.d];return `<div class="hit"><div class="src"><b>#${n+1}</b> · <a href="${esc(d.url)}" style="color:inherit">${esc(d.title)}</a>, p.${esc(c.p)}</div><p>${hi(c.t.length>420?c.t.slice(0,418)+'…':c.t)}</p></div>`}).join('');
+ $('#p2status').textContent=`Hybrid search (BM25 + int8 dense, RRF) over ${IDX.chunks.length} passages in ${(performance.now()-t0).toFixed(0)} ms`}
+$('#ask').addEventListener('click',ask);$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+$('#post').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))classify()});
+route();
+}</script>
+</body></html>

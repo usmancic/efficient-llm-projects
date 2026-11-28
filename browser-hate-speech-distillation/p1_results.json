@@ -1,0 +1,112 @@
+{
+ "teacher_file": "qlora_qwen7b__teacher__hatexplain.csv.gz",
+ "teacher_cols": [
+  "text",
+  "flat",
+  "split",
+  "p0",
+  "p1",
+  "p2"
+ ],
+ "K": 3,
+ "n_train": 15317,
+ "teacher_cover_train": 1.0,
+ "n_val": 1918,
+ "teacher_cover_val": 1.0,
+ "n_test": 1917,
+ "teacher_cover_test": 1.0,
+ "class_examples": {
+  "0": [
+   "we cannot continue calling ourselves feminists if the rights of all womxn arent addressed yes to a sexual offences public list but will a tr",
+   "nawt yall niggers ignoring me",
+   "tariq nasheed beating the fuck out of that drum beloved lmao somebody put a biscuit in that niggas mouth already",
+   "<percent> cotton thigh highs to avoid contact with any gay chemicals"
+  ],
+  "1": [
+   "nogs jews and dykes how enriching",
+   "@USER condoning drug use not kike at all thanks for that disclosure",
+   "i saw a couple baums and steins in the victim list but that about it ya got more info i thought the school was half spic though",
+   "anyway princess sapphire of silverland is a dyke and threw the first brick at stonewall"
+  ],
+  "2": [
+   "@USER i am bit confused coz chinese ppl can not access twitter thn how this ching chong using it i think he pakistani \ud83e\udd14 \ud83e\udd14 \ud83e\udd14",
+   "and this is why i end up with nigger trainee doctors who can not speak properly lack basic knowledge of biology it truly scary if the public",
+   "guilty until proven innocent unless you are a jew a nigger or a lover of both",
+   "<number> <number> <percent> of brits think multiculturalism is a failure i guess the other <percent> are happy with their muzzie master ther"
+  ]
+ },
+ "class_counts_train": [
+  6213,
+  4366,
+  4738
+ ],
+ "teacher_test_macro_f1": 0.6920238250043355,
+ "teacher_test_acc": 0.7063119457485655,
+ "hled_roberta_test_f1": [
+  0.6914972313221299,
+  0.6964978050563019,
+  0.6980028515548394
+ ],
+ "students": {
+  "MiniLM-L6-H384-uncased__kd": {
+   "test_macro_f1_seeds": [
+    0.6757580261521999,
+    0.6717479276120591
+   ],
+   "mean": 0.6737529768821295,
+   "params_M": 22.714371
+  },
+  "MiniLM-L6-H384-uncased__gold": {
+   "test_macro_f1_seeds": [
+    0.6776799988134584,
+    0.6800869647183347
+   ],
+   "mean": 0.6788834817658966,
+   "params_M": 22.714371
+  },
+  "MiniLM-L12-H384-uncased__kd": {
+   "test_macro_f1_seeds": [
+    0.6793829726855293,
+    0.682923677049961
+   ],
+   "mean": 0.6811533248677452,
+   "params_M": 33.361155
+  },
+  "MiniLM-L12-H384-uncased__gold": {
+   "test_macro_f1_seeds": [
+    0.6734572919165925,
+    0.6783989386001504
+   ],
+   "mean": 0.6759281152583715,
+   "params_M": 33.361155
+  }
+ },
+ "deployed": {
+  "model": "nreimers/MiniLM-L6-H384-uncased",
+  "params_M": 22.714371,
+  "test_macro_f1_fp32": 0.6757580261521999
+ },
+ "onnx": {
+  "model.onnx": {
+   "mb": 90.994313,
+   "test_macro_f1": 0.6757580261521999,
+   "test_acc": 0.6906624934793949,
+   "cpu_1thread_ms_mean": 8.41674361333503,
+   "cpu_1thread_ms_p50": 7.6177799999754825,
+   "agree_with_fp32": null
+  },
+  "model_int8.onnx": {
+   "mb": 23.049572,
+   "test_macro_f1": 0.6753553113986975,
+   "test_acc": 0.6974439227960355,
+   "cpu_1thread_ms_mean": 6.0281200366694065,
+   "cpu_1thread_ms_p50": 5.438668499948562,
+   "agree_with_fp32": null
+  }
+ },
+ "demo_examples": {
+  "0": "i dont think im getting my baby them white 9 he has two white j and nikes not even touched",
+  "1": "then hoes stole my choreo and still managed to make it look bad and lose with it lmfao",
+  "2": "laura loomer raped me while screaming at me in her disgusting kike language and said we must exterminate the goyim laura loomer loomergate"
+ }
+}
